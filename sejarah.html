@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sejarah</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=SoDoSans:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <div class="logo-text">Starbucks</div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">HOME</a></li>
+                <li><a href="sejarah.html">SEJARAH</a></li>
+                <li><a href="gallery.html">GALERI</a></li>
+                <li><a href="contact.html">KONTAK</a></li>
+            </ul>
+            <div class="header-right">
+                <div class="auth-buttons">
+                    <button class="btn btn-sign-in" onclick="window.location.href='signin.html'">Sign in</button>
+                    <button class="btn btn-join-now">Join now</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero history-hero">
+            <div class="hero-container">
+                <div class="hero-content">
+                    <h1 class="hero-title">Sejarah Singkat</h1>
+                    <p class="hero-description">Menelusuri perjalanan merek dan budaya kopi dari akar hingga ke kedai kami saat ini. Nikmati kisah, inovasi, dan momen-momen penting yang membentuk identitas kami.</p>
+                    <button class="btn btn-hero" onclick="window.location.href='menu.html'">Lihat Menu</button>
+                </div>
+                <div class="hero-image">
+                    <img src="img/coffee-hero.jpg" alt="Kopi sejarah" onerror="this.src='https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=800&q=60'">
+                </div>
+            </div>
+        </section>
+
+        <section class="container timeline-section">
+            <h2 class="section-title">Timeline Perjalanan</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Awal Mula</h3>
+                        <p>Pendirian kedai pertama yang menekankan pada kualitas biji kopi dan pengalaman pelanggan.</p>
+                        <span class="timeline-date">1971</span>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Ekspansi</h3>
+                        <p>Pembukaan gerai di berbagai kota dan pengenalan minuman klasik yang populer.</p>
+                        <span class="timeline-date">1990</span>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Inovasi</h3>
+                        <p>Perkenalan varian seasonal dan program keberlanjutan untuk biji kopi dan kemasan.</p>
+                        <span class="timeline-date">2010</span>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Masa Kini</h3>
+                        <p>Menjadi tempat bertemu komunitas dan merayakan budaya kopi modern.</p>
+                        <span class="timeline-date">2024</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="container cta-section">
+            <h2 class="section-title">Ingin tahu lebih?</h2>
+            <p class="hero-description">Kunjungi kedai terdekat atau jelajahi menu kami untuk merasakan sendiri cita rasa dan cerita di balik setiap cangkir.</p>
+            <div style="text-align:center; margin-top:16px;"><button class="btn btn-hero" onclick="window.location.href='index.html'">Kembali ke Beranda</button></div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-bottom">
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+                <div class="live-time" id="liveTime"></div>
+                <div class="copyright">&copy; 2026 Starbucks Clone</div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="live-time.js"></script>
+
+</body>
+</html>

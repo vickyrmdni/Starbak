@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=SoDoSans:wght@400;700&display=swap" rel="stylesheet">
+    <title>Menu</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <div class="logo-text">Starbucks</div>
+            </div>
+            
+            <ul class="nav-links">
+                <li><a href="index.html">HOME</a></li>
+                <li><a href="sejarah.html">SEJARAH</a></li>
+                <li><a href="gallery.html">GALERI</a></li>
+                <li><a href="contact.html">KONTAK</a></li>
+            </ul>
+            
+            <div class="header-right">
+                
+                <div class="auth-buttons">
+                    <button class="btn btn-sign-in" onclick="window.location.href='signin.html'">Sign in</button>
+                    <button class="btn btn-join-now">Join now</button>
+                </div>
+                
+                <div class="cart-icon-container" id="cartIcon">
+                    <i class="fas fa-shopping-bag cart-icon"></i>
+                    <div class="cart-count">0</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+        <!-- Products Section -->
+    <section class="products-section">
+        <h2 class="section-title">Menu </h2>
+        <div class="products-grid" id="productsGrid">
+            <!-- Produk akan dimuat dengan JavaScript -->
+        </div>
+    </section>
+        <script>
+const products = [
+    {
+        id: 1,
+        name: "Caramel Macchiato",
+        description: "Espresso dengan susu steamed dan vanilla, ditambah caramel drizzle.",
+        price: 52000,
+        image: "https://cms.starbucks.co.id/storage/image/temporary/summernote_image_1648177837.jpg",
+        rating: 4.8
+    },
+    {
+        id: 2,
+        name: "Mocha Frappuccino",
+        description: "Frappuccino dengan cokelat dan espresso, dilengkapi whipped cream.",
+        price: 58000,
+        image: "https://livinghealthywithchocolate.com/wp-content/uploads/2015/04/Healthy-Paleo-Starbucks-Mocha-Frappuccino-Recipe-dairyfree-glutenfree-sugarfree1.jpg",
+        rating: 4.7
+    },
+    {
+        id: 3,
+        name: "Green Tea Latte",
+        description: "Matcha Jepang berkualitas tinggi dicampur dengan susu steamed.",
+        price: 49000,
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSemKhwn_DPY8tHU9oTd2pcPFXbOZus_4neDA&s",
+        rating: 4.6
+    },
+    {
+        id: 4,
+        name: "Cold Brew Coffee",
+        description: "Kopi dingin yang diseduh perlahan dengan rasa yang halus dan manis alami.",
+        price: 45000,
+        image: "https://cms.starbucks.co.id/storage/image/temporary/summernote_image_1648179326.jpg",
+        rating: 4.9
+    },
+    {
+        id: 5,
+        name: "Caffe Americano",
+        description: "Espresso dengan tambahan air panas, menghasilkan kopi dengan rasa yang kuat.",
+        price: 38000,
+        image: "https://s.yimg.com/ny/api/res/1.2/XcDfUjErWbjCiWP1NzXOzQ--/YXBwaWQ9aGlnaGxhbmRlcjt3PTE1NjA7aD04NzY7Y2Y9d2VicA--/https://media.zenfs.com/en/tasting_table_543/4bceeb048c5b519684307a495baf38f0 ",
+        rating: 4.5
+    },
+    {
+        id: 6,
+        name: "Java Chip Frappuccino",
+        description: "Frappuccino dengan chips cokelat, espresso, dan whipped cream.",
+        price: 62000,
+        image: "https://www.starbucks.com.hk/media/catalog/product/d/9/d9d7ccfa-e2f9-48a1-b171-b2fc39b6f08c.jpg",
+        rating: 4.8
+    }
+];
+        const productsGrid = document.getElementById('productsGrid');
+
+        // Fungsi untuk memuat produk ke dalam grid
+        function loadProducts() {
+            products.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                productCard.innerHTML = `
+                    <img src="${product.image}" alt="${product.name}" class="product-image">
+                    <h3 class="product-name">${product.name}</h3>
+                    <p class="product-price">Rp ${product.price.toLocaleString()}</p>
+                    <button class="btn btn-add-to-cart" data-id="${product.id}">Add to Cart</button>
+                `;
+                productsGrid.appendChild(productCard);
+            });
+        }
+
+        // Memanggil fungsi loadProducts saat halaman dimuat
+        loadProducts();
+
+        const loginForm = document.getElementById('loginForm');
+        const usernameInput = loginForm.querySelector('input[type="text"]');
+        const passwordInput = loginForm.querySelector('input[type="password"]');
+        const usernameError = document.getElementById('usernameError');
+        const passwordError = document.getElementById('passwordError');
+
+        loginForm.addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            let valid = true;
+
+            // Reset error messages
+            usernameError.style.display = 'none';
+            passwordError.style.display = 'none';
+
+            // Validate username
+            if (usernameInput.value.trim() === '') {
+                usernameError.textContent = 'Username is required.';
+                usernameError.style.display = 'block';
+                valid = false;
+            }
+
+            // Validate password
+            if (passwordInput.value.trim() === '') {
+                passwordError.textContent = 'Password is required.';
+                passwordError.style.display = 'block';
+                valid = false;
+            }
+
+            if (valid) {
+                // Proceed with form submission or further processing
+                alert('Login successful!');
+                // Here you can add code to handle successful login
+            }
+        });
+        
+    </script>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-bottom">
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+                <div class="live-time" id="liveTime"></div>
+                <div class="copyright">&copy; 2026 Starbucks Clone</div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="live-time.js"></script>
+</body>
+</html>

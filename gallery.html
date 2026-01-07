@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Galeri Kopi</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=SoDoSans:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <div class="logo-text">Starbucks</div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">HOME</a></li>
+                <li><a href="sejarah.html">SEJARAH</a></li>
+                <li><a href="gallery.html">GALERI</a></li>
+                <li><a href="contact.html">KONTAK</a></li>
+
+            </ul>
+            <div class="header-right">
+                <div class="auth-buttons">
+                    <button class="btn btn-sign-in" onclick="window.location.href='signin.html'">Sign in</button>
+                    <button class="btn btn-join-now">Join now</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="gallery-section">
+            <div class="container">
+                <h1 class="section-title">Galeri Kopi</h1>
+                <p class="hero-description">Kumpulan foto kopi dan suasana kedai. Klik gambar untuk melihat lebih besar.</p>
+
+                <div class="gallery-grid" id="galleryGrid">
+                    <figure class="gallery-item"><img src="img/summernote_image_1648177837.jpg" alt="Caramel Macchiato"><figcaption><strong>Caramel Macchiato</strong><br>Espresso dengan susu steamed dan sentuhan caramel drizzle — manis dan lembut.</figcaption></figure>
+                    <figure class="gallery-item"><img src="img/Healthy-Paleo-Starbucks-Mocha-Frappuccino-Recipe-dairyfree-glutenfree-sugarfree1.webp" alt="Mocha Frappuccino"><figcaption><strong>Mocha Frappuccino</strong><br>Frappuccino cokelat bercampur espresso, topped dengan whipped cream.</figcaption></figure>
+                    <figure class="gallery-item"><img src="img/java_chip_frappuccino3.jpg" alt="Java Chip Frappuccino"><figcaption><strong>Java Chip Frappuccino</strong><br>Frappuccino dengan potongan cokelat, rasa kopi kuat, dan tekstur krimi.</figcaption></figure>
+                    <figure class="gallery-item"><img src="img/summernote_image_1648179326.jpg" alt="Cold Brew Coffee"><figcaption><strong>Cold Brew Coffee</strong><br>Kopi seduh dingin berjam-jam, cita rasa halus dan sedikit manis alami.</figcaption></figure>
+                    <figure class="gallery-item"><img src="img/4bceeb048c5b519684307a495baf38f0.webp" alt="Caffe Americano"><figcaption><strong>Caffe Americano</strong><br>Espresso yang ditambah air panas untuk rasa kopi yang bersih dan kuat.</figcaption></figure>
+                    <figure class="gallery-item"><img src="img/Starbucks-Japan-matcha-green-tea-latte-limited-edition-Frappuccino-drink-news-.webp" alt="Green Tea Latte"><figcaption><strong>Green Tea Latte</strong><br>Matcha Jepang berkualitas dicampur susu — rasa creamy dan sedikit vegetal.</figcaption></figure>
+                    <figure class="gallery-item"><img src="img/summernote_image_1648177837.jpg" alt="Caramel Macchiato"><figcaption><strong>Caramel Macchiato (varian)</strong><br>Gaya penyajian lain dari caramel macchiato—kembali menonjolkan cream dan caramel.</figcaption></figure>
+                    <figure class="gallery-item"><img src="img/java_chip_frappuccino3.jpg" alt="Java Chip Frappuccino"><figcaption><strong>Java Chip Frappuccino (varian)</strong><br>Varian seru dengan tambahan topping dan tekstur crunchy.</figcaption></figure>
+                </div>
+            </div>
+        </section>
+
+        <div id="lightbox" class="lightbox" aria-hidden="true">
+            <span class="lightbox-close" id="lightboxClose">&times;</span>
+            <img id="lightboxImg" src="" alt="">
+            <div id="lightboxCaption" class="lightbox-caption"></div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-bottom">
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+                <div class="live-time" id="liveTime"></div>
+                <div class="copyright">&copy; 2026 Starbucks Clone</div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="live-time.js"></script>
+    <script>
+        // Lightbox behavior
+        const galleryItems = document.querySelectorAll('.gallery-item img');
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightboxImg');
+        const lightboxClose = document.getElementById('lightboxClose');
+        const lightboxCaption = document.getElementById('lightboxCaption');
+
+        galleryItems.forEach(img => {
+            img.addEventListener('click', () => {
+                lightboxImg.src = img.src;
+                lightboxImg.alt = img.alt || '';
+                lightboxCaption.textContent = img.nextElementSibling ? img.nextElementSibling.textContent : '';
+                lightbox.classList.add('active');
+                lightbox.setAttribute('aria-hidden', 'false');
+            });
+        });
+
+        lightboxClose.addEventListener('click', () => {
+            lightbox.classList.remove('active');
+            lightbox.setAttribute('aria-hidden', 'true');
+        });
+
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) {
+                lightbox.classList.remove('active');
+                lightbox.setAttribute('aria-hidden', 'true');
+            }
+        });
+    </script>
+</body>
+</html>

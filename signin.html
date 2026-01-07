@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign in</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body, html {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 20px;
+        }
+
+        h1 {
+            text-align: justify;
+            margin-bottom: 20px;
+            font-size: 29px;
+            padding: 5px;
+        }
+
+        .wrapper {
+            background: #D4E9E2;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            width: 420px
+        }
+
+        .wrapper h1 {
+            font-size: 36px;
+            text-align: center;
+        }
+
+        .wrapper.input-box {
+            height: 100%;
+            width: 50%;
+            margin: 30px 0;
+            position: relative;
+            background: salmon;
+        }
+
+        .input-box input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 5px;
+            font-size: 18px;
+            border: 2px solid rgba(255, 255, 255, 2);
+        }
+
+        .input-box input::placeholder {
+            color: #333;
+        }
+        .remember-forgot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 10px 10px 20px 0;
+            font-size: 16px;
+        
+        }
+
+        .input-box i {
+            position: absolute;
+            top: 50%;
+            right: 15px;
+            transform: translateY(-50%);
+            color: #999;
+            cursor: pointer;
+        }
+
+        .dont-have {
+            text-align: left;
+            margin-top: 20px;
+            font-size: 16px;
+            color: rgb(0, 0, 0);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 10px;
+            border-radius: 5px;
+            background: #408266;
+            color: #ffffff00;
+            font-size: 18px;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .btn button {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            background: #408266;
+            color: #fff;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+
+        .error-message {
+            color: red;
+            font-size: 12px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="wrapper">
+            <form id="loginForm">
+            <h1>Login</h1>
+            <div class="input-box">
+                <input type="text" placeholder="Username" required>
+                <div id="usernameError" class="Error-message"></div>
+            </div>
+
+            <div class="input-box">
+                <input type="password" placeholder="Password" required>
+                <div id="passwordError" class="Error-message"></div>
+            </div>
+            
+            <div class="remember-forgot">
+            <label><input type="checkbox">Remember me</label>
+            <a href="#">Forgot Password?</a>
+            </div>
+            
+            <div class="btn" onclick="window.location.href='index.html'">
+            <button type="submit">Login</button>
+            </div>
+            
+            <div class="dont-have">
+            <p>Don't have an account? <a href="#">Sign up</a></p>
+            </div>
+    
+        </form>
+    </div>
+    <footer>
+        <div class="footer-container">
+            <div class="footer-bottom">
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+                <div class="live-time" id="liveTime"></div>
+                <div class="copyright">&copy; 2026 Starbucks Clone</div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const loginForm = document.getElementById('loginForm');
+        const usernameInput = loginForm.querySelector('input[type="text"]');
+        const passwordInput = loginForm.querySelector('input[type="password"]');
+        const usernameError = document.getElementById('usernameError');
+        const passwordError = document.getElementById('passwordError');
+
+        loginForm.addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            let valid = true;
+
+            // Reset error messages
+            usernameError.style.display = 'none';
+            passwordError.style.display = 'none';
+
+            // Validate username
+            if (usernameInput.value.trim() === '') {
+                usernameError.textContent = 'Username is required.';
+                usernameError.style.display = 'block';
+                valid = false;
+            }
+
+            // Validate password
+            if (passwordInput.value.trim() === '') {
+                passwordError.textContent = 'Password is required.';
+                passwordError.style.display = 'block';
+                valid = false;
+            }
+
+            if (valid) {
+                // Proceed with form submission or further processing
+                alert('Login successful!');
+                // Here you can add code to handle successful login
+            }
+        });
+    </script>
+        <script src="live-time.js"></script>
+    </html>
+</html>

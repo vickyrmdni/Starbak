@@ -1,0 +1,813 @@
+:root {
+    --starbucks-green: #006241;
+    --starbucks-light-green: #d4e9e2;
+    --starbucks-gold: #cba258;
+    --starbucks-white: #f1f8f6;
+    --starbucks-black: #1e3932;
+    --starbucks-gray: #f9f9f9;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'SoDoSans', Helvetica, Arial, sans-serif;
+}
+
+body {
+    background-color: #f9f9f9;
+    color: #000;
+    line-height: 1.5;
+}
+
+/* Header dan Navigasi */
+header {
+    background-color: white;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+}
+
+.logo img {
+    height: 50px;
+    width: auto;
+}
+
+.logo-text {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--starbucks-green);
+    margin-left: 8px;
+    letter-spacing: -1px;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+}
+
+.nav-links li {
+    margin: 0 15px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #000;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--starbucks-green);
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+}
+
+.auth-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.btn {
+    padding: 7px 16px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    border: 1px solid #000;
+    transition: all 0.3s;
+}
+
+.btn-sign-in {
+    background-color: white;
+    color: #000;
+}
+
+.btn-sign-in:hover {
+    background-color: rgba(0,0,0,0.06);
+}
+
+.btn-join-now {
+    background-color: #000;
+    color: white;
+}
+
+.btn-join-now:hover {
+    background-color: rgba(0,0,0,0.7);
+}
+
+/* Hero Section */
+.hero {
+    background-color: var(--starbucks-light-green);
+    margin-bottom: 30px;
+}
+
+.hero-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    padding: 30px 20px;
+}
+
+.hero-content {
+    flex: 1;
+    padding-right: 50px;
+}
+
+.hero-title {
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    color: var(--starbucks-black);
+}
+
+.hero-description {
+    font-size: 18px;
+    margin-bottom: 30px;
+    color: var(--starbucks-black);
+}
+
+.hero-image {
+    flex: 1;
+}
+
+.hero-image img {
+    width: 100%;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.btn-hero {
+    background-color: var(--starbucks-green);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-size: 16px;
+}
+
+.btn-hero:hover {
+    background-color: #004d33;
+}
+
+/* Products Section */
+.products-section {
+    max-width: 1200px;
+    margin: 0 auto 40px;
+    padding: 0 20px;
+    padding-top: 10px;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 28px;
+    margin-bottom: 30px;
+    color: var(--starbucks-black);
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+.product-card {
+    background-color: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.product-image {
+    height: 200px;
+    overflow: hidden;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+}
+
+.product-card:hover .product-image img {
+    transform: scale(1.05);
+}
+
+.product-info {
+    padding: 20px;
+}
+
+.product-name {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: var(--starbucks-black);
+}
+
+.product-description {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 15px;
+}
+
+.product-price {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--starbucks-green);
+}
+
+.product-rating {
+    color: var(--starbucks-gold);
+    margin-bottom: 10px;
+}
+
+.add-to-cart {
+    background-color: var(--starbucks-green);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 10px;
+    width: 100%;
+    transition: background-color 0.3s;
+}
+
+.add-to-cart:hover {
+    background-color: #004d33;
+}
+
+/* Cart Sidebar */
+.cart-sidebar {
+    position: fixed;
+    top: 0;
+    right: -350px;
+    width: 350px;
+    height: 100%;
+    background-color: white;
+    box-shadow: -2px 0 10px rgba(0,0,0,0.1);
+    padding: 25px;
+    transition: right 0.3s ease;
+    z-index: 1000;
+    overflow-y: auto;
+}
+
+.cart-sidebar.active {
+    right: 0;
+}
+
+.cart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #eee;
+}
+
+.cart-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--starbucks-black);
+}
+
+.close-cart {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: #666;
+}
+
+.cart-items {
+    margin-bottom: 20px;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.cart-item-info h4 {
+    margin-bottom: 5px;
+    font-size: 16px;
+}
+
+.cart-item-price {
+    color: var(--starbucks-green);
+    font-weight: 700;
+}
+
+.cart-item-quantity {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.quantity-btn {
+    background-color: #f1f1f1;
+    border: none;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.cart-total {
+    display: flex;
+    justify-content: space-between;
+    font-size: 18px;
+    font-weight: 700;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 2px solid #eee;
+}
+
+.checkout-btn {
+    background-color: var(--starbucks-green);
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 30px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 20px;
+    width: 100%;
+    font-size: 16px;
+    transition: background-color 0.3s;
+}
+
+.checkout-btn:hover {
+    background-color: #004d33;
+}
+
+.empty-cart {
+    text-align: center;
+    padding: 40px 0;
+    color: #666;
+}
+
+/* Cart Icon */
+.cart-icon-container {
+    position: relative;
+    margin-left: 20px;
+    cursor: pointer;
+}
+
+.cart-icon {
+    font-size: 22px;
+}
+
+.cart-count {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background-color: var(--starbucks-green);
+    color: white;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* Overlay ketika cart terbuka */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+    z-index: 999;
+    display: none;
+}
+
+.overlay.active {
+    display: block;
+}
+
+/* Footer */
+footer {
+    background-color: var(--starbucks-black);
+    color: white;
+    padding: 40px 20px;
+    margin-top: 50px;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.footer-links {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+.footer-column h3 {
+    font-size: 16px;
+    margin-bottom: 20px;
+    color: white;
+}
+
+.footer-column ul {
+    list-style: none;
+}
+
+.footer-column li {
+    margin-bottom: 10px;
+}
+
+.footer-column a {
+    color: #ccc;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.footer-column a:hover {
+    color: white;
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 20px;
+    border-top: 1px solid #444;
+}
+
+.social-icons {
+    display: flex;
+    gap: 15px;
+}
+
+.social-icons a {
+    color: white;
+    font-size: 20px;
+}
+
+.copyright {
+    font-size: 14px;
+    color: #ccc;
+}
+
+/* Live time in footer */
+.live-time {
+    color: #ccc;
+    font-weight: 700;
+    font-size: 14px;
+    margin-left: 18px;
+}
+
+/* Animasi untuk notifikasi */
+@keyframes slideIn {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes slideOut {
+    from { transform: translateX(0); opacity: 1; }
+    to { transform: translateX(100%); opacity: 0; }
+}
+
+.notification {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: var(--starbucks-green);
+    color: white;
+    padding: 15px 20px;
+    border-radius: 5px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+    z-index: 1001;
+    animation: slideIn 0.3s ease;
+}
+
+/* Responsif */
+@media (max-width: 992px) {
+    .hero-container {
+        flex-direction: column;
+    }
+    
+    .hero-content {
+        padding-right: 0;
+        margin-bottom: 30px;
+        text-align: center;
+    }
+    
+    .hero-title {
+        font-size: 36px;
+    }
+    
+    .footer-links {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .nav-links {
+        display: none;
+    }
+    
+    .footer-links {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .cart-sidebar {
+        width: 100%;
+        right: -100%;
+    }
+}
+
+@media (max-width: 576px) {
+    .header-container {
+        flex-wrap: wrap;
+    }
+    
+    .find-store {
+        display: none;
+    }
+    
+    .hero-title {
+        font-size: 28px;
+    }
+    
+    .hero-description {
+        font-size: 16px;
+    }
+    
+    .footer-links {
+        grid-template-columns: 1fr;
+    }
+    
+    .footer-bottom {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+}
+
+/* Sejarah / Timeline styles */
+.history-hero {
+    background: linear-gradient(135deg, rgba(0,98,65,0.07), rgba(203,162,88,0.03));
+    padding: 40px 0;
+}
+
+.timeline-section {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 0 20px 40px;
+}
+
+.timeline {
+    position: relative;
+    margin: 40px 0;
+    padding-left: 20px;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 20px;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: linear-gradient(180deg, var(--starbucks-green), #8fb9a9);
+    border-radius: 2px;
+}
+
+.timeline-item {
+    position: relative;
+    margin: 20px 0 30px 60px;
+    padding: 18px 22px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.timeline-item:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+}
+
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -44px;
+    top: 22px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--starbucks-green);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.timeline-content h3 {
+    font-size: 20px;
+    margin-bottom: 8px;
+    color: var(--starbucks-black);
+}
+
+.timeline-content p {
+    color: #555;
+    font-size: 15px;
+}
+
+.timeline-date {
+    display: inline-block;
+    margin-top: 10px;
+    font-weight: 700;
+    color: var(--starbucks-green);
+}
+
+.cta-section {
+    max-width: 900px;
+    margin: 30px auto 70px;
+    padding: 0 20px;
+    text-align: center;
+}
+
+/* Small screen tweaks for timeline */
+@media (max-width: 768px) {
+    .timeline {
+        padding-left: 10px;
+    }
+    .timeline::before { left: 10px; }
+    .timeline-item { margin-left: 50px; }
+    .hero-container { flex-direction: column-reverse; }
+    .hero-image { margin-bottom: 20px; }
+}
+
+/* Gallery styles */
+.gallery-section {
+    padding: 40px 0 60px;
+    background: #fff;
+}
+
+.gallery-section .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+    margin-top: 24px;
+}
+
+.gallery-item {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s ease;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.04);
+}
+
+.gallery-item figcaption {
+    padding: 12px 14px;
+    font-weight: 700;
+    color: var(--starbucks-black);
+    font-size: 14px;
+}
+
+/* Lightbox */
+.lightbox {
+    position: fixed;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0,0,0,0.7);
+    z-index: 2000;
+    padding: 20px;
+}
+
+.lightbox.active { display: flex; }
+
+.lightbox img {
+    max-width: 95%;
+    max-height: 85vh;
+    border-radius: 8px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 18px;
+    right: 22px;
+    font-size: 34px;
+    color: #fff;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.lightbox-caption {
+    position: absolute;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #fff;
+    background: rgba(0,0,0,0.35);
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-weight: 700;
+}
+
+@media (max-width: 480px) {
+    .gallery-item img { height: 160px; }
+}
+
+/* Contact page styles */
+.contact-hero { background: linear-gradient(135deg, #f4fbf8, #fffaf7); padding-bottom: 10px; }
+.contact-hero .hero-container { align-items: center; gap: 20px; padding: 28px 20px; }
+.contact-hero .hero-title { font-size: 40px; }
+.contact-hero .hero-image img { width: 420px; max-width: 100%; border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
+
+.contact-section { padding: 40px 20px 80px; background: #f9f9f9; }
+.contact-container { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 360px; gap: 28px; align-items: start; }
+.contact-card { background: white; padding: 24px; border-radius: 12px; box-shadow: 0 8px 26px rgba(0,0,0,0.06); }
+.contact-card h2 { margin-bottom: 12px; color: var(--starbucks-black); }
+.contact-form .form-row { display: flex; gap: 12px; margin-bottom: 12px; }
+.contact-form input[type="text"], .contact-form input[type="email"], .contact-form textarea { width: 100%; padding: 12px 14px; border-radius: 8px; border: 1px solid #e6e6e6; font-size: 14px; }
+.contact-form textarea { resize: vertical; }
+.btn-primary { background: var(--starbucks-green); color: #fff; border: none; padding: 10px 18px; border-radius: 10px; font-weight:700; cursor:pointer; }
+.btn-primary:hover { background: #004d33; }
+
+.contact-info { display: flex; flex-direction: column; gap: 16px; }
+.info-item { background: white; padding: 14px; border-radius: 10px; display: flex; gap: 12px; align-items: center; box-shadow: 0 6px 18px rgba(0,0,0,0.04); }
+.info-icon { font-size: 20px; color: var(--starbucks-green); width: 36px; text-align: center; }
+.info-item h4 { margin-bottom: 4px; font-size: 14px; }
+.map-placeholder { background: linear-gradient(90deg, #fff, #f8f8f8); padding: 16px; border-radius: 10px; text-align:center; color:#666; font-weight:700; font-size:13px; box-shadow: 0 6px 18px rgba(0,0,0,0.04); }
+
+@media (max-width: 992px) {
+    .contact-container { grid-template-columns: 1fr; }
+    .contact-hero .hero-container { flex-direction: column; text-align: center; }
+    .contact-hero .hero-image { margin-top: 12px; }
+}
+
+/* Link cards used in contact page (replacing map placeholder) */
+.link-cards { display: flex; flex-direction: column; gap: 12px; }
+.link-card { display: flex; gap: 12px; align-items: center; background: white; padding: 12px; border-radius: 10px; text-decoration: none; color: inherit; box-shadow: 0 6px 18px rgba(0,0,0,0.04); transition: transform 0.15s ease, box-shadow 0.15s ease; }
+.link-card:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(0,0,0,0.06); }
+.link-icon { background: var(--starbucks-light-green); color: var(--starbucks-green); width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 8px; font-size: 18px; }
+.link-card h4 { margin: 0 0 4px; }
+.link-card p { margin: 0; color: #666; font-size: 13px; }
+
+
+
